@@ -31,6 +31,12 @@ COPY squid.conf /etc/squid/squid.conf
 COPY supervisord.conf /etc/supervisor/conf.d/supervisord.conf
 COPY entrypoint.sh /entrypoint.sh
 
+COPY warp-init.sh /usr/local/bin/warp-init.sh
+COPY start-squid.sh /usr/local/bin/start-squid.sh
+
+RUN chmod +x /usr/local/bin/warp-init.sh \
+    /usr/local/bin/start-squid.sh
+
 RUN chmod +x /entrypoint.sh
 
 ENTRYPOINT ["/entrypoint.sh"]
