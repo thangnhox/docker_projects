@@ -11,14 +11,14 @@ RUN apk add --no-cache \
     gnupg \
     curl
 
-# 2. Dynamically fetch the correct credential-helper binary (Bumped to v0.9.5)
+# 2. Dynamically fetch the correct credential-helper binary (Bumped to v0.9.8)
 RUN ARCH=$(uname -m) && \
     case "$ARCH" in \
         x86_64) DOCKER_ARCH="amd64" ;; \
         aarch64) DOCKER_ARCH="arm64" ;; \
         *) echo "Unsupported architecture" && exit 1 ;; \
     esac && \
-    curl -fsSL "https://github.com/docker/docker-credential-helpers/releases/download/v0.9.5/docker-credential-pass-v0.9.5.linux-${DOCKER_ARCH}" -o /usr/local/bin/docker-credential-pass && \
+    curl -fsSL "https://github.com/docker/docker-credential-helpers/releases/download/v0.9.8/docker-credential-pass-v0.9.8.linux-${DOCKER_ARCH}" -o /usr/local/bin/docker-credential-pass && \
     chmod +x /usr/local/bin/docker-credential-pass
 
 # 3. Setup the non-root user
