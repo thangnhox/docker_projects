@@ -1,15 +1,15 @@
 FROM alpine:latest
 
-# Install only what is strictly necessary for Markdown -> PDF
 RUN apk add --no-cache \
     pandoc \
+    weasyprint \
     texlive-xetex \
     texmf-dist-latexextra \
-    # Standard fonts are required for the PDF to actually render text
+    texmf-dist-fontsextra \
     ttf-liberation \
-    fontconfig
+    fontconfig \
+    libreoffice
 
-# Refresh font cache so XeLaTeX sees the liberation fonts
 RUN fc-cache -fv
 
 WORKDIR /data
